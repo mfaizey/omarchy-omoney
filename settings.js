@@ -24,7 +24,6 @@ var DEFAULTS = {
   always_on: false,
   paused: false,
   pause_when_covered: true,
-  pause_when_locked: true,
   on_battery: "slow",
   battery_update_delay: 6
 }
@@ -142,7 +141,6 @@ function resolve(userSettings, themeSettings) {
     alwaysOn: bool(s.always_on, false),
     paused: bool(s.paused, false),
     pauseWhenCovered: bool(s.pause_when_covered, true),
-    pauseWhenLocked: bool(s.pause_when_locked, true),
     onBattery: oneOf(s.on_battery, ["slow", "pause", "ignore"], "slow"),
     batteryUpdateDelay: Math.round(number(s.battery_update_delay, 6, 0, 10)),
     raw: s

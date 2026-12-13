@@ -5,6 +5,7 @@ import Quickshell.Hyprland
 import Quickshell.Services.UPower
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "settings.js" as Settings
 import "cmatrix.js" as CMatrix
 
@@ -15,8 +16,8 @@ import "cmatrix.js" as CMatrix
 // looks exactly like `cmatrix` run in that theme's terminal.
 //
 // The rain stops whenever nobody can see it: a fullscreen window on that
-// monitor, the session lock, or another theme. On battery it slows down (or
-// pauses) as configured.
+// monitor or another theme. On battery it slows down (or pauses) as
+// configured.
 Item {
   id: root
 
@@ -59,10 +60,10 @@ Item {
   // -------------------------------------------------------------- palette
 
   readonly property var shellFallbacks: ({
-    foreground: String(Color.foreground),
-    background: String(Color.background),
-    accent: String(Color.accent),
-    urgent: String(Color.urgent)
+    foreground: String(Commons.Color.foreground),
+    background: String(Commons.Color.background),
+    accent: String(Commons.Color.accent),
+    urgent: String(Commons.Color.urgent)
   })
   readonly property var palette: Settings.palette(config, themeColors, shellFallbacks)
 
@@ -71,16 +72,18 @@ Item {
   readonly property color backgroundColor: Settings.ansi(themeColors, "black", shellFallbacks)
 
   // --------------------------------------------------------- pause logic
+  //
+  // No lock pause: Omarchy 4.5+ scopes the plugin's shell API to its own
+  // service, so `omarchy.lock` is not observable from a third-party plugin.
+  // The layer sits below the lock surface anyway.
 
-  readonly property var lockService: shell && shell.serviceFor ? shell.serviceFor("omarchy.lock") : null
-  readonly property bool locked: config.pauseWhenLocked && !!(lockService && lockService.locked)
   readonly property bool onBattery: UPower.onBattery
   readonly property bool batteryPaused: onBattery && config.onBattery === "pause"
   readonly property int effectiveUpdateDelay: onBattery && config.onBattery === "slow"
     ? Math.max(config.updateDelay, config.batteryUpdateDelay)
     : config.updateDelay
 
-  readonly property bool active: runtimeEnabled && !config.paused && !batteryPaused && !locked
+  readonly property bool active: runtimeEnabled && !config.paused && !batteryPaused
     && (themeOptsIn || config.alwaysOn)
 
   // ---------------------------------------------------------- theme state
@@ -144,7 +147,6 @@ Item {
         active: root.active,
         theme: root.themeName,
         themeOptsIn: root.themeOptsIn,
-        locked: root.locked,
         onBattery: root.onBattery,
         updateDelay: root.effectiveUpdateDelay,
         intervalMs: CMatrix.intervalMs(root.effectiveUpdateDelay),
@@ -156,7 +158,6 @@ Item {
         fontPixelSize: root.fontPixelSize,
         background: String(root.backgroundColor),
         palette: root.palette,
-        lockService: !!root.lockService,
         screens: screens.instances.map(function (w) {
           return { name: w.modelData.name, covered: w.covered, visible: w.visible }
         })

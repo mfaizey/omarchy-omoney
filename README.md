@@ -90,8 +90,11 @@ Rendering mirrors the terminal too:
 
 The layer itself is opaque in the theme's terminal `background` colour, so
 Hyprland blends nothing and the wallpaper beneath is occluded; the rain
-stops whenever it can't be seen (fullscreen window on that monitor, session
-lock, another theme) and slows down on battery.
+stops whenever it can't be seen (fullscreen window on that monitor, another
+theme) and slows down on battery. It does not pause on the session lock:
+Omarchy 4.5+ scopes a plugin's shell API to its own service, so `omarchy.lock`
+is not observable from a third-party plugin — and the layer sits below the
+lock surface anyway.
 
 The cell grid comes from `FontMetrics` (advance of `M`, ascent + descent),
 rounded to whole pixels like a terminal emulator, so glyphs land on the same
@@ -103,7 +106,7 @@ templates map them.
 Cost on a 1080p laptop panel (Intel Iris Xe): about 11 % of one core in
 the shell plus ~2 % in Hyprland at 25 Hz — less than alacritty +
 cmatrix fullscreen. It scales linearly with `update_delay`, drops to ~0 while
-paused (fullscreen window, lock, another theme), and slows down on battery.
+paused (fullscreen window, another theme), and slows down on battery.
 
 ## Configuration
 
@@ -132,7 +135,6 @@ works):
 | `backdrop_opacity` | | `0.0` | black scrim between rain and wallpaper |
 | `start` | | `"wake"` | `"wake"`: each time the rain appears it starts as an empty terminal that fills up, like launching cmatrix; `"full"`: start mid-run |
 | `pause_when_covered` | | `true` | stop on a monitor while a fullscreen window is on its active workspace |
-| `pause_when_locked` | | `true` | stop while the session is locked |
 | `on_battery` | | `"slow"` | `"slow"` raises the delay to `battery_update_delay`, `"pause"` stops, `"ignore"` keeps mains settings |
 | `battery_update_delay` | | `10` | tick delay used on battery with `on_battery = "slow"` |
 | `font_family` / `font_size` | | system / `14` | pin the face / pixel size |

@@ -51,9 +51,10 @@ backdrop_opacity = 0.0
 # like launching cmatrix. "full": start mid-run.
 start = "wake"
 
-# Stop rendering when nobody can see it.
+# Stop rendering when nobody can see it. There is no lock pause: Omarchy 4.5+
+# scopes a plugin's shell API to its own service, so the lock state cannot be
+# observed from a third-party plugin.
 pause_when_covered = true   # a fullscreen window is on that monitor
-pause_when_locked = true    # the session is locked
 
 # On battery: "slow" raises the update delay to battery_update_delay,
 # "pause" stops the rain, "ignore" keeps the mains settings.

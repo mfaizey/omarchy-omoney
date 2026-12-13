@@ -21,11 +21,12 @@ QtObject {
   function tick(t0, t1, t2) {
     if (!enabled) return
     var d = _d
+    var gap = 0
     d.ticks++
     d.tickMs += t1 - t0
     d.renderMs += t2 - t1
     if (d.last > 0) {
-      var gap = t0 - d.last
+      gap = t0 - d.last
       d.gapMs += gap
       if (gap > d.gapMax) d.gapMax = gap
     }
