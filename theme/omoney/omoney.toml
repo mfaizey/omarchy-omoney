@@ -1,0 +1,66 @@
+# omoney — live currency rain wallpaper settings for this theme.
+#
+# The presence of this file is what switches the rain on: the omoney shell
+# plugin watches the active theme directory and only renders while the theme
+# ships an omoney.toml. Any theme can opt in by adding one. Every key here
+# mirrors a cmatrix flag; the plugin entry in ~/.config/omarchy/shell.json
+# can override any of them per machine.
+
+# -u delay (0 - 10). cmatrix sleeps delay * 10 ms between screen updates.
+# 10 is slow motion: one cell per 100 ms (10 Hz), half the old 25 Hz rain.
+update_delay = 10
+
+# -a: asynchronous scroll — columns advance in three different pacing classes.
+asynchronous = false
+
+# -n / -b / -B → "none", "partial", "all". With "partial" every glyph whose
+# character code is even is bold, plus all heads.
+bold = "none"
+
+# Glyph range: "currency" ($ € £ ¥, omoney's money rain), "ascii" (plain
+# terminal, '!'..'z'), "katakana" (-c), or "console" (-l, the mtx console
+# font range).
+charset = "currency"
+
+# -m: lambda mode. Every tail glyph is λ.
+lambda = false
+
+# -k: characters change while scrolling.
+changes = false
+
+# -o: old-style scrolling.
+oldstyle = false
+
+# -r: rainbow mode.
+rainbow = false
+
+# -C color: an ANSI name (green, red, blue, white, yellow, cyan, magenta,
+# black) resolved through the theme's colors.toml, or a #rrggbb literal.
+color = "green"
+
+# Heads can use any ANSI name or #rrggbb literal. Gold makes each stream's
+# leading glyph stand out against the green tail.
+head_color = "yellow"
+
+# Rain opacity and an optional black scrim between the rain and the wallpaper.
+opacity = 1.0
+backdrop_opacity = 0.0
+
+# "wake": whenever the rain becomes visible (theme switch, unlock, a
+# fullscreen window closing) it starts as an empty terminal that fills up,
+# like launching cmatrix. "full": start mid-run.
+start = "wake"
+
+# Stop rendering when nobody can see it.
+pause_when_covered = true   # a fullscreen window is on that monitor
+pause_when_locked = true    # the session is locked
+
+# On battery: "slow" raises the update delay to battery_update_delay,
+# "pause" stops the rain, "ignore" keeps the mains settings.
+on_battery = "slow"
+battery_update_delay = 10
+
+# Font follows `omarchy font` by default. Uncomment to pin the face, and
+# font_size pins the pixel size (the terminal's 9 pt = 12 px).
+# font_family = "JetBrainsMono Nerd Font"
+font_size = 14

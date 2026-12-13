@@ -1,0 +1,34 @@
+# omoney — a dark-vault palette: gold on charred wood. The terminal maps
+# ncurses' COLOR_YELLOW to `yellow` and COLOR_WHITE to `foreground`, which is
+# exactly what the rain draws its tails and heads with.
+mode = "dark"
+
+accent = "#D9A441"
+selection = "#3B2E17"
+muted = "#6F6245"
+
+background = "#100D08"
+dark_background = "#0B0906"
+darker_background = "#070604"
+lighter_background = "#241D10"
+
+foreground = "#F4E8C8"
+dark_foreground = "#C6B384"
+light_foreground = "#F8F0D8"
+bright_foreground = "#FFF6D5"
+
+red = "#E4573F"
+yellow = "#F5C542"
+orange = "#D98E2B"
+green = "#9BAE6E"
+cyan = "#58B8AE"
+blue = "#6E97C4"
+magenta = "#C46E9A"
+brown = "#5B422A"
+
+bright_red = "#F08A78"
+bright_yellow = "#FFD966"
+bright_green = "#B4C98C"
+bright_cyan = "#8AD6CF"
+bright_blue = "#A9C4DE"
+bright_magenta = "#D9A0BE"

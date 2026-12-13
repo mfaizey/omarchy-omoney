@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.mfaizey.omoney",
+  "name": "omoney",
+  "version": "2.0.0",
+  "author": "mfaizey",
+  "license": "GPL-3.0-or-later",
+  "description": "Currency rain as a live desktop wallpaper — dollar, euro, pound and yen signs falling in green with golden heads. Renders on the bottom layer in the active theme's terminal colours whenever the theme ships an omoney.toml; pairs with: omarchy theme install https://github.com/mfaizey/omarchy-omoney-theme.git",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}
