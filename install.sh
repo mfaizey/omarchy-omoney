@@ -31,12 +31,25 @@ command -v omarchy >/dev/null || { echo "omarchy not found on PATH" >&2; exit 1;
 
 mkdir -p "$plugins_dir" "$themes_dir"
 
-for target in "$plugins_dir/$plugin_id" "$themes_dir/$theme_slug"; do
-  if [[ -e $target && ! -L $target ]]; then
+# Only ever replace our own links. A different checkout, an installed theme
+# or a real file keeps its place; both targets are checked before either link
+# is created, so a refusal leaves the config untouched.
+check_target() {
+  local target=$1 source=$2 current
+  if [[ -L $target ]]; then
+    current=$(readlink -f -- "$target" 2>/dev/null || true)
+    if [[ $current != "$source" ]]; then
+      echo "$target already links to ${current:-a missing path}; move it away first" >&2
+      exit 1
+    fi
+  elif [[ -e $target ]]; then
     echo "$target exists and is not a symlink; move it away first" >&2
     exit 1
   fi
-done
+}
+
+check_target "$plugins_dir/$plugin_id" "$repo"
+check_target "$themes_dir/$theme_slug" "$repo/theme/$theme_slug"
 
 ln -sfn "$repo" "$plugins_dir/$plugin_id"
 ln -sfn "$repo/theme/$theme_slug" "$themes_dir/$theme_slug"

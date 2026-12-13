@@ -49,7 +49,9 @@ entry, added by `omarchy plugin enable`) and needs no extra packages.
 
 From a checkout instead: `./install.sh` symlinks this directory as the plugin
 and `theme/omoney` as the theme, enables the plugin and applies the theme
-(`--no-theme` to skip that). `./uninstall.sh` reverses it.
+(`--no-theme` to skip that). `./uninstall.sh` reverses it. Both only touch
+links that point into this checkout — anything else is left alone — and
+`uninstall.sh` keeps the theme link while omoney is still the active theme.
 
 ## How it works
 
